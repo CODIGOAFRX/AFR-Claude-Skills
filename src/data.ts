@@ -439,13 +439,10 @@ export interface Pack {
   para: string;
   incluye: string[];
   nota?: string;
+  cinta?: string;
+  boton?: string;
   prompt: string;
 }
-
-const MEMORIA = `PASO 3 - Memoria
-- Claude Mem | https://github.com/thedotmack/claude-mem
-  claude plugin marketplace add thedotmack/claude-mem y claude plugin install claude-mem (no uses npm install -g).
-  Explícame en dos líneas qué instala y cómo desactivarlo.`;
 
 const CIERRE = `ÚLTIMO PASO - CLAUDE.md y resumen
 Crea o actualiza el CLAUDE.md del proyecto con una sección "Skills de este proyecto": qué hay instalado y cuándo usar cada cosa.
@@ -458,8 +455,8 @@ export const PACKS: Pack[] = [
   {
     id: 'web',
     nombre: 'Pack web',
-    para: 'Webs, landings y cualquier frontend: diseño, scroll, subagentes, revisión, memoria y código limpio.',
-    incluye: ['design-taste-frontend', 'gpt-taste', 'ui-ux-pro-max', 'impeccable', 'scroll-world', 'awesome-design-md', 'skillui', 'emil-design-eng', 'review-animations', 'break-ui', 'web-design-guidelines', 'modern-web-guidance', 'playwright-cli', 'find-skills', 'voltagent', 'untangle-codebase', 'claude-mem'],
+    para: 'Webs, landings y cualquier frontend: diseño, scroll, subagentes, revisión y código limpio.',
+    incluye: ['design-taste-frontend', 'gpt-taste', 'ui-ux-pro-max', 'impeccable', 'scroll-world', 'awesome-design-md', 'skillui', 'emil-design-eng', 'review-animations', 'break-ui', 'web-design-guidelines', 'modern-web-guidance', 'playwright-cli', 'find-skills', 'voltagent', 'untangle-codebase'],
     nota: 'Al reiniciar Claude Code, lanza /impeccable init y a trabajar.',
     prompt: `Hola Claude. Deja este proyecto listo para hacer webs con mis skills. Hazlo todo tú, sin preguntarme salvo donde lo indico o si algo falla.
 
@@ -501,16 +498,14 @@ ${CALDO}
   https://github.com/VoltAgent/awesome-design-md a la raíz. Si digo una web, usa SkillUI (npx skillui --url <web>,
   https://github.com/amaancoderx/npxskillui) y deja el resultado en .claude/skills. Si digo que no, sáltalo.
 
-${MEMORIA}
-
 ${CIERRE}
 Y dime que, al reiniciar, lance /impeccable init para configurar Impeccable.`,
   },
   {
     id: 'backend',
     nombre: 'Pack backend',
-    para: 'APIs, servicios y datos: subagentes de tu lenguaje, código limpio, memoria y, si toca, n8n o RAG.',
-    incluye: ['voltagent', 'untangle-codebase', 'claude-mem', 'find-skills', 'playwright-cli', 'n8n-mcp', 'lightrag'],
+    para: 'APIs, servicios y datos: subagentes de tu lenguaje, código limpio y, si toca, n8n o RAG.',
+    incluye: ['voltagent', 'untangle-codebase', 'find-skills', 'playwright-cli', 'n8n-mcp', 'lightrag'],
     nota: 'n8n MCP y LightRAG solo se instalan si el proyecto los necesita.',
     prompt: `Hola Claude. Deja este proyecto backend listo para trabajar con mis skills. Hazlo todo tú, sin preguntarme salvo donde lo indico o si algo falla.
 
@@ -536,8 +531,6 @@ ${CALDO}
 - LightRAG, SOLO si tiene que responder sobre documentos | https://github.com/HKUDS/LightRAG
   En un entorno virtual de Python dentro del proyecto: pip install "lightrag-hku[api]".
 
-${MEMORIA}
-
 ${CIERRE}`,
   },
   {
@@ -546,6 +539,8 @@ ${CIERRE}`,
     para: 'Aparte: un paquete enorme de skills, agentes, hooks y reglas del que eliges lo que quieras.',
     incluye: ['ecc'],
     nota: 'Se come mucho contexto y se solapa con los otros dos. Mejor el perfil mínimo y añadir solo lo que uses.',
+    cinta: '~~copia de una copia~~ · no apta para cintas cortas',
+    boton: 'Grabar con cuidado',
     prompt: `Hola Claude. Quiero probar Everything Claude Code (https://github.com/affaan-m/ECC), pero con cuidado con el contexto.
 
 1. Antes de instalar nada, dime qué añade su perfil mínimo y si choca con lo que ya tengo
@@ -554,6 +549,20 @@ ${CIERRE}`,
    npx ecc-universal@2.2.3 install --profile minimal --target claude
 3. Enséñame qué otras skills y agentes trae el repo, agrupados por tema, para que elija cuáles añadir una a una.
 4. Dime cuánto contexto ocupa lo instalado y cómo desinstalarlo si no me convence.`,
+  },
+  {
+    id: 'claude-mem',
+    nombre: 'Claude Mem',
+    para: 'Aparte: memoria automática entre sesiones. Captura lo que hace el agente, lo comprime con IA y le devuelve lo relevante en la siguiente.',
+    incluye: ['claude-mem'],
+    nota: 'Instala un servicio en segundo plano y hooks. Claude Code ya tiene memoria y CLAUDE.md, así que pruébalo solo si echas algo en falta.',
+    cinta: 'pista suelta · fuera de los packs',
+    boton: 'Grabar Claude Mem',
+    prompt: `Hola Claude. Quiero instalar el plugin Claude Mem (https://github.com/thedotmack/claude-mem) aparte, fuera de los packs.
+
+1. Ejecuta "claude plugin marketplace add thedotmack/claude-mem" y "claude plugin install claude-mem" (no uses npm install -g).
+2. Explícame qué instala (servicio en segundo plano y hooks) y cómo desactivarlo o desinstalarlo si no me convence.
+3. Recuérdame reiniciar Claude Code para que se cargue.`,
   },
 ];
 

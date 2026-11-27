@@ -216,14 +216,15 @@ Necesito [resultado que quiero, ej: automatizar el alta de clientes].
 
 ## Packs para copiar
 
-Al final de la landing hay tres botones. Cada uno copia un prompt que se pega en Claude Code, dentro del proyecto:
+En la carátula de la landing hay dos packs principales y dos piezas opcionales aparte. Cada botón copia un prompt que se pega en Claude Code, dentro del proyecto:
 
 - **Pack web.** Instala, sin duplicar nada:
   - **Diseño:** Taste Skill, UI UX Pro Max, Impeccable, scroll-world, Awesome Design MD o SkillUI (pregunta antes).
   - **Movimiento:** `emil-design-eng`, `review-animations` y `break-ui`, de Emil Kowalski (solo esas tres).
   - **Revisión y pruebas:** web-design-guidelines, modern-web-guidance, playwright-cli y find-skills.
-  - **Lo demás:** los subagentes frontend de VoltAgent, las skills de Caldo AI y Claude Mem.
+  - **Lo demás:** los subagentes frontend de VoltAgent y las skills de Caldo AI.
 
   Después escribe el CLAUDE.md y te recuerda lanzar `/impeccable init`.
-- **Pack backend.** Instala los subagentes de VoltAgent de tu lenguaje más code-reviewer, las skills de Caldo AI, Claude Mem y find-skills. n8n MCP y LightRAG solo los instala si el proyecto los necesita.
+- **Pack backend.** Instala los subagentes de VoltAgent de tu lenguaje más code-reviewer, las skills de Caldo AI y find-skills. n8n MCP y LightRAG solo los instala si el proyecto los necesita.
 - **Everything Claude Code.** Va aparte. Antes de instalar te dice qué añade y si choca con lo que ya tienes, instala el perfil mínimo y te deja elegir el resto una a una, porque se come el contexto.
+- **Claude Mem.** Va aparte, fuera de los packs. Instala el plugin con `claude plugin marketplace add thedotmack/claude-mem` y `claude plugin install claude-mem` (sin `npm install -g`) y te explica qué añade (servicio en segundo plano y hooks) y cómo desactivarlo.

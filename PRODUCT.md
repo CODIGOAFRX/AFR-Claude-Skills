@@ -15,7 +15,7 @@ Cualquier desarrollador de la comunidad que trabaje con Claude Code y busque ski
 AFR · Claude Skills es el estante curado de skills y herramientas externas para Claude Code que usa Pedro Gómez. Cada entrada dice qué hace, de quién es, en qué estado la tiene Pedro (global, por proyecto, opcional, solo ideas, en el radar) y cómo instalarla, con un comando o un prompt listo para pegar.
 
 El éxito tiene tres caras:
-- copiar un pack (web, backend o Everything Claude Code) en segundos y pegarlo en Claude Code;
+- copiar un pack (web o backend) o una pieza aparte (Everything Claude Code o Claude Mem) en segundos y pegarlo en Claude Code;
 - descubrir skills que el visitante no conocía;
 - ver el criterio de Pedro: es una selección con opinión, no una lista agregada.
 

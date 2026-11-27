@@ -66,14 +66,21 @@ function cara(p: Pack, lado: string) {
   </article>`;
 }
 
+function pirata(p: Pack) {
+  const cinta = p.cinta ? esc(p.cinta).replace(/~~(.+?)~~/g, '<s>$1</s>') : 'fuera de los packs';
+  return `<article class="pirata pirata-${p.id}" aria-labelledby="aparte-${p.id}">
+    <p class="pirata-cinta" aria-hidden="true">${cinta}</p>
+    <h2 id="aparte-${p.id}">${esc(p.nombre)}</h2>
+    <p class="pirata-texto">${esc(p.para)} ${esc(p.nota ?? '')}</p>
+    ${rec(p.prompt, p.boton ?? `Grabar ${p.nombre}`, 'rec-pirata')}
+    <details class="cara-prompt"><summary>Ver lo que se graba</summary><pre>${esc(p.prompt)}</pre></details>
+  </article>`;
+}
+
 function caratula() {
-  const [web, backend, todo] = PACKS;
+  const [web, backend, ...apartes] = PACKS;
   $('#caras-lista').innerHTML = cara(web, 'A') + cara(backend, 'B');
-  $('#pirata').innerHTML = `<p class="pirata-cinta" aria-hidden="true"><s>copia de una copia</s> · no apta para cintas cortas</p>
-    <h2>${esc(todo.nombre)}</h2>
-    <p>${esc(todo.para)} ${esc(todo.nota ?? '')}</p>
-    ${rec(todo.prompt, 'Grabar con cuidado', 'rec-pirata')}
-    <details class="cara-prompt"><summary>Ver lo que se graba</summary><pre>${esc(todo.prompt)}</pre></details>`;
+  $('#piratas').innerHTML = apartes.map(pirata).join('');
   $('#total-pistas').textContent = String(SKILLS.length);
   $('#revisado').textContent = REVISADO;
   // En el móvil, las dos caras caben en la primera pantalla con sus listas plegadas.
