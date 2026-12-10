@@ -162,7 +162,43 @@ function bloques() {
   }).join('');
 }
 
-type Bloque = HTMLElement & { abre?: (li: HTMLElement, mover?: boolean) => void; repasa?: () => void };
+type Bloque = HTMLElement & { abre?: (li: HTMLElement, mover?: boolean, instantaneo?: boolean) => void; enciende?: () => void; repasa?: () => void };
+
+// Mientras saltamos a una pista o a un bloque, no montamos las demos de paso:
+// evita saltos de altura durante el scroll y no gasta las animaciones de bloques intermedios.
+let saltando = false;
+let finSalto = 0;
+let limpiaSalto: (() => void) | null = null;
+const revisores = new Set<() => void>();
+
+function terminaSalto() {
+  limpiaSalto?.();
+  limpiaSalto = null;
+  clearTimeout(finSalto);
+  if (!saltando) return;
+  saltando = false;
+  for (const revisa of [...revisores]) revisa();
+}
+
+function saltaA(destino: HTMLElement, block: ScrollLogicalPosition = 'start', instantaneo = false) {
+  limpiaSalto?.();
+  clearTimeout(finSalto);
+  saltando = true;
+  const rapido = RM || instantaneo;
+  destino.scrollIntoView({ behavior: rapido ? 'instant' : 'smooth', block });
+  if (rapido) return terminaSalto();
+  const aplaza = () => {
+    clearTimeout(finSalto);
+    finSalto = window.setTimeout(terminaSalto, 250);
+  };
+  addEventListener('scroll', aplaza, { passive: true });
+  addEventListener('scrollend', terminaSalto, { once: true });
+  limpiaSalto = () => {
+    removeEventListener('scroll', aplaza);
+    removeEventListener('scrollend', terminaSalto);
+  };
+  aplaza();
+}
 
 /** Cada bloque tiene una pletina: pone la demo de la pista elegida y la reproduce como una cinta. */
 function pletina(bloque: Bloque) {
@@ -173,6 +209,7 @@ function pletina(bloque: Bloque) {
   const pie = $('.pletina-pista', deck);
   const montadas = new Map<string, HTMLElement>();
   let actual: HTMLElement | null = null;
+  let encendida = false;
   let modo: 'cinta' | 'bucle' | 'nada' = 'nada';
   let p = 0;
   let sonando = false;
@@ -287,18 +324,16 @@ function pletina(bloque: Bloque) {
     prepara();
   };
 
-  const abre = (li: HTMLElement, mover = false) => {
+  const marca = (li: HTMLElement) => {
     bloque.querySelectorAll<HTMLElement>('.pista').forEach((x) => {
       const on = x === li;
       x.classList.toggle('activa', on);
       $('.pista-boton', x).setAttribute('aria-expanded', String(on));
       $('.pista-detalle', x).hidden = !on;
     });
-    elige(skill(li.dataset.id!));
-    if (mover) {
-      li.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
-      $<HTMLButtonElement>('.pista-boton', li).focus({ preventScroll: true });
-    }
+    const s = skill(li.dataset.id!);
+    $('.pletina-num', deck).textContent = num(s.id);
+    $('.pletina-nombre', deck).textContent = s.nombre;
   };
 
   const primeraVisible = () => {
@@ -306,51 +341,116 @@ function pletina(bloque: Bloque) {
     return visibles.find((x) => !skill(x.dataset.id!).compacta) ?? visibles[0];
   };
 
+  const enciende = () => {
+    if (encendida) return;
+    const li = bloque.querySelector<HTMLElement>('.pista.activa:not([hidden])') ?? primeraVisible();
+    if (!li) return;
+    encendida = true;
+    io.disconnect();
+    revisores.delete(revisa);
+    if (!li.classList.contains('activa')) marca(li);
+    elige(skill(li.dataset.id!));
+  };
+
+  const abre = (li: HTMLElement, mover = false, instantaneo = false) => {
+    encendida = true;
+    io.disconnect();
+    revisores.delete(revisa);
+    marca(li);
+    elige(skill(li.dataset.id!));
+    if (mover) {
+      saltaA(li, 'center', instantaneo);
+      $<HTMLButtonElement>('.pista-boton', li).focus({ preventScroll: true });
+    }
+  };
+
+  const revisa = () => {
+    if (encendida || saltando || bloque.hidden) return;
+    const r = bloque.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= innerHeight) return;
+    const ancla = r.top < 0 ? ((bloque.nextElementSibling as HTMLElement | null) ?? $('#notas')) : null;
+    const top0 = ancla?.getBoundingClientRect().top ?? 0;
+    enciende();
+    if (ancla) {
+      const dt = ancla.getBoundingClientRect().top - top0;
+      if (dt) scrollBy(0, dt);
+    }
+  };
+
   bloque.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('.pista-boton');
     if (b) abre(b.closest<HTMLElement>('.pista')!);
   });
   bloque.abre = abre;
+  bloque.enciende = enciende;
   // Si un filtro esconde la pista que suena, la pletina pasa a la primera que sigue a la vista.
   bloque.repasa = () => {
     const activa = bloque.querySelector<HTMLElement>('.pista.activa');
     if (!activa || !activa.hidden) return;
     const otra = primeraVisible();
-    if (otra) abre(otra);
-    else para();
+    if (!otra) return para();
+    if (encendida) abre(otra);
+    else marca(otra);
   };
 
-  // La pletina se enciende con la primera pista que tenga demo cuando el bloque asoma.
-  const io = new IntersectionObserver(([en]) => {
-    if (!en.isIntersecting) return;
-    io.disconnect();
-    if (!bloque.querySelector('.pista.activa')) {
-      const primera = primeraVisible();
-      if (primera) abre(primera);
-    }
+  // Marcamos la primera pista desde el inicio para que el documento ya tenga su altura real
+  // y ningún enlace se desvíe al bajar; la demo sigue montándose bajo demanda al asomar.
+  const inicial = primeraVisible();
+  if (inicial) marca(inicial);
+
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((en) => en.isIntersecting)) revisa();
   });
   io.observe(bloque);
+  revisores.add(revisa);
 }
 
 /** Abre la pista `#s-…` en la pletina de su bloque, quitando los filtros si la tapaban. */
-function abrePista(hash: string) {
+function abrePista(hash: string, instantaneo = false) {
   const li = document.getElementById(hash.slice(1));
   const bloque = li?.closest<Bloque>('.bloque');
   if (!li || !bloque?.abre) return false;
   if (li.hidden) limpiaFiltros();
-  bloque.abre(li, true);
+  bloque.abre(li, true, instantaneo);
+  return true;
+}
+
+/** Salta a un bloque (`#b-…`) o a `#notas` sin que las demos intermedias desplacen la página. */
+function saltaASeccion(hash: string, instantaneo = false) {
+  const destino = document.getElementById(hash.slice(1));
+  if (!destino) return false;
+  const bloque = destino.closest<Bloque>('.bloque');
+  if (bloque) {
+    if (bloque.hidden) limpiaFiltros();
+    bloque.enciende?.();
+  }
+  saltaA(destino, 'start', instantaneo);
   return true;
 }
 
 // Un enlace a una pista (desde las caras) la abre en la pletina; un enlace compartido también.
 function enlacesAPistas() {
+  const veAHash = (instantaneo = false) => {
+    if (location.hash.startsWith('#s-')) abrePista(location.hash, instantaneo);
+    else if (location.hash.startsWith('#b-') || location.hash === '#notas') saltaASeccion(location.hash, instantaneo);
+  };
   document.addEventListener('click', (ev) => {
-    const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#s-"]');
-    if (!a || !abrePista(a.hash)) return;
-    ev.preventDefault();
-    history.replaceState(null, '', a.hash);
+    const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!a) return;
+    if (a.hash.startsWith('#s-')) {
+      if (!abrePista(a.hash)) return;
+      ev.preventDefault();
+      history.replaceState(null, '', a.hash);
+    } else if (a.hash.startsWith('#b-') || a.hash === '#notas') {
+      if (!saltaASeccion(a.hash)) return;
+      ev.preventDefault();
+      history.replaceState(null, '', a.hash);
+    }
   });
-  if (location.hash.startsWith('#s-')) requestAnimationFrame(() => abrePista(location.hash));
+  addEventListener('hashchange', () => veAHash());
+  if (location.hash.startsWith('#s-') || location.hash.startsWith('#b-') || location.hash === '#notas') {
+    Promise.resolve(document.fonts?.ready).then(() => requestAnimationFrame(() => veAHash(true)));
+  }
 }
 
 // ——— Buscador y filtros
