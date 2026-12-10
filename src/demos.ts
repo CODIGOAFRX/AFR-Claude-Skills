@@ -336,6 +336,37 @@ const scrollWorld: Demo = (el) => {
   alScroll(el, (p) => pon(tramo(p, 0.1, 0.9)));
 };
 
+// AI Studio: un único momento de scroll (las capas se abren y la ruta se dibuja sola)
+// y la revisión de la skill, una captura en cada punto de control.
+const aiStudio: Demo = (el) => {
+  el.classList.add('d-studio');
+  const capas = [
+    { cls: 'st-cielo', d: 'M0 0H400V300H0Z', y: 0 },
+    { cls: 'st-astro', d: 'M150 150a50 50 0 1 1 100 0a50 50 0 1 1 -100 0Z', y: -70 },
+    { cls: 'st-lejos', d: 'M0 190L60 150L120 175L190 120L260 165L330 135L400 170V300H0Z', y: 40 },
+    { cls: 'st-medio', d: 'M0 225L80 185L150 215L230 175L310 210L400 190V300H0Z', y: 90 },
+    { cls: 'st-cerca', d: 'M0 260L70 235L140 255L220 230L300 258L400 240V300H0Z', y: 150 },
+  ];
+  const marcas = [0, 25, 50, 75, 100];
+  el.innerHTML = `<div class="st-escenario">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        ${capas.map((c) => `<path class="st-capa ${c.cls}" d="${c.d}"/>`).join('')}
+        <path class="st-ruta" pathLength="1" d="M40 280C110 250 120 215 185 205S280 195 300 160S340 120 360 110"/>
+      </svg>
+      <p class="st-titulo">Un momento de scroll<br><em>por página</em></p>
+    </div>
+    <ol class="st-controles" aria-label="Capturas de la revisión">${marcas.map((m) => `<li><span class="st-mini"></span>${m} %</li>`).join('')}</ol>`;
+  const paths = [...el.querySelectorAll<SVGPathElement>('.st-capa')];
+  const ruta = el.querySelector<SVGPathElement>('.st-ruta')!;
+  const puntos = [...el.querySelectorAll('.st-controles li')];
+  const pon = (t: number) => {
+    paths.forEach((p, i) => { p.style.transform = `translateY(${(capas[i].y * t).toFixed(1)}px)`; });
+    ruta.style.strokeDashoffset = String(1 - tramo(t, 0.45, 1));
+    puntos.forEach((li, i) => li.classList.toggle('on', t * 100 >= marcas[i] - 0.5));
+  };
+  alScroll(el, (p) => pon(tramo(p, 0.1, 0.9)));
+};
+
 // ——— Sistema de diseño
 
 const PRODUCTOS: Record<string, { estilo: string; fondo: string; tinta: string; acento: string; display: string; texto: string; titulo: string }> = {
@@ -832,6 +863,7 @@ export const DEMOS: Record<string, Demo> = {
   brandkit,
   'design-taste-frontend-v1': tasteV1,
   'scroll-world': scrollWorld,
+  'scrolltide-ai-studio': aiStudio,
   'ui-ux-pro-max': uiPro,
   design,
   brand,

@@ -431,6 +431,25 @@
 .mundo-pasos li.on { background: #1d3a52; color: #fff; }
 .mundo-pista { position: absolute; bottom: 14px; font: 500 11px var(--mono); color: #4b6478; }
 
+/* scrolltide-ai-studio · capas que se abren y capturas en cada punto de control */
+.d-studio { display: flex; flex-direction: column; background: #0d0f14; color: #e9e4d8; }
+.st-escenario { position: relative; flex: 1; min-height: 240px; overflow: hidden; }
+.st-escenario svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-capa { will-change: transform; }
+.st-cielo { fill: #141826; }
+.st-astro { fill: #d8dbe4; }
+.st-lejos { fill: #3b3f4f; }
+.st-medio { fill: #272a36; }
+.st-cerca { fill: #1a1c24; }
+.st-ruta { fill: none; stroke: #ff6a3d; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.st-titulo { position: absolute; left: 20px; bottom: 18px; margin: 0; font: 500 clamp(22px, 2.6vw, 34px)/0.95 var(--display); letter-spacing: -0.03em; }
+.st-titulo em { color: #ff6a3d; }
+.st-controles { display: flex; gap: 8px; margin: 0; padding: 12px; list-style: none; border-top: 1px solid #ffffff1f; font: 600 11px var(--mono); color: #8a8578; }
+.st-controles li { flex: 1; display: flex; flex-direction: column; gap: 6px; align-items: center; transition: color 0.3s; }
+.st-mini { width: 100%; height: 34px; border-radius: 3px; border: 1px solid #ffffff2e; background: #ffffff08; transition: background 0.3s, border-color 0.3s; }
+.st-controles li.on { color: #e9e4d8; }
+.st-controles li.on .st-mini { background: linear-gradient(#141826 50%, #272a36 50%); border-color: #ff6a3d; }
+
 
 /* Animación de interfaz · curvas */
 .d-curvas { background: #f4f1ea; color: #1d1b17; padding: 22px; display: grid; gap: 14px; align-content: center; }
@@ -482,7 +501,7 @@
 .tl-pie { font: 500 12px var(--mono); color: #6d665a; }
 
 /* Referencias · antes y después */
-.d-referencia { --rf: 0%; min-height: 340px; }
+.d-referencia { --rf: 0%; }
 .rf-capa { position: absolute; inset: 0; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
 .rf-generica { align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #6d5bff, #b65bff 55%, #ff7ac8); color: #fff; font-family: system-ui, sans-serif; }
 .rf-generica .rf-chip { padding: 4px 12px; border-radius: 99px; background: #ffffff33; font-size: 12px; }

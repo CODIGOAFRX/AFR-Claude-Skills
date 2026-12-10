@@ -4,12 +4,12 @@ Las skills y herramientas **externas** que uso con Claude Code: las que he insta
 
 Revisado el 10 de noviembre de 2026 contra el disco y contra cada repositorio. Las estrellas son las de GitHub ese día.
 
-**96 entradas en 12 bloques**, más una plantilla de prompt:
+**97 entradas en 12 bloques**, más una plantilla de prompt:
 
 | Bloque | Entradas |
 |---|---|
 | [1. Dirección de arte · Taste Skill](#1-dirección-de-arte--taste-skill) | 13 |
-| [Mundos con scroll](#mundos-con-scroll) | 1 |
+| [Mundos con scroll](#mundos-con-scroll) | 2 |
 | [2. Sistema de diseño · UI UX Pro Max](#2-sistema-de-diseño--ui-ux-pro-max) | 7 |
 | [3. Pulir y copiar estilos](#3-pulir-y-copiar-estilos) | 3 |
 | Animación de interfaz | 20 |
@@ -67,6 +67,9 @@ Son skills «antislop»: dan criterio de dirección de arte para que las webs no
 | Skill | Repo | Estado | Qué hace |
 |---|---|---|---|
 | `scroll-world` | [oso95/scroll-world](https://github.com/oso95/scroll-world) · MIT · ★ 10,8 k | Por proyecto | Convierte cualquier marca en una landing de «vuelo por un mundo»: genera dioramas isométricos con IA y los vídeos de cámara entre ellos, y el scroll los avanza fotograma a fotograma, sin cortes. |
+| `scrolltide-ai-studio` | [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) · MIT (builds ©) · ★ 1,2 k | Global | Arranca la web desde el código entero de una de nueve builds reales de Scrolltide (película de fotogramas, capas que se abren, ruta que se dibuja sola), la hace tuya con su guía de estilo medida y la revisa con capturas al 0, 25, 50, 75 y 100 % del scroll, en escritorio y en móvil. |
+
+**scroll-world**
 
 - **Instalar:**
   ```
@@ -74,6 +77,17 @@ Son skills «antislop»: dan criterio de dirección de arte para que las webs no
   claude plugin install scroll-world@scroll-world --scope project
   ```
 - **Ojo:** genera imagen y vídeo con servicios de pago, la CLI de Monid (unos 27 $ por un vuelo de 6 escenas) o créditos de Higgsfield, y necesita ffmpeg y Python con Pillow.
+
+**scrolltide-ai-studio**
+
+- **Instalar:**
+  ```
+  claude plugin marketplace add scrolltide/ai-studio-skill
+  claude plugin install ai-studio@scrolltide --scope user
+  ```
+  Para sus capturas, en cada proyecto: `npm i -D playwright && npx playwright install chromium`.
+- **Con Nano Banana 3.0:** las capas y los fotogramas los genero con Nano Banana 3.0, la escena en capas sueltas y en dos cortes (horizontal y vertical), y la skill los monta sobre la build. Nada se genera sin preguntar.
+- **Ojo:** las builds bajan sus vídeos e imágenes de un servidor de Scrolltide y son suyas: valen para tus webs y las de tus clientes, no para redistribuirlas como plantillas. Menciona una vez su biblioteca de pago.
 
 ## 2. Sistema de diseño · UI UX Pro Max
 
@@ -219,7 +233,7 @@ Necesito [resultado que quiero, ej: automatizar el alta de clientes].
 En la carátula de la landing hay dos packs principales y dos piezas opcionales aparte. Cada botón copia un prompt que se pega en Claude Code, dentro del proyecto:
 
 - **Pack web.** Instala, sin duplicar nada:
-  - **Diseño:** Taste Skill, UI UX Pro Max, Impeccable, scroll-world, Awesome Design MD o SkillUI (pregunta antes).
+  - **Diseño:** Taste Skill, UI UX Pro Max, Impeccable, scroll-world, AI Studio de Scrolltide (global, con Nano Banana 3.0 para capas y fotogramas), Awesome Design MD o SkillUI (pregunta antes).
   - **Movimiento:** `emil-design-eng`, `review-animations` y `break-ui`, de Emil Kowalski (solo esas tres).
   - **Revisión y pruebas:** web-design-guidelines, modern-web-guidance, playwright-cli y find-skills.
   - **Lo demás:** los subagentes frontend de VoltAgent y las skills de Caldo AI.
