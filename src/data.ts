@@ -464,7 +464,7 @@ export const PACKS: Pack[] = [
     id: 'web',
     nombre: 'Pack web',
     para: 'Webs, landings y cualquier frontend: diseño, scroll, subagentes, revisión y código limpio.',
-    incluye: ['design-taste-frontend', 'gpt-taste', 'ui-ux-pro-max', 'impeccable', 'scroll-world', 'scrolltide-ai-studio', 'awesome-design-md', 'skillui', 'emil-design-eng', 'review-animations', 'break-ui', 'web-design-guidelines', 'modern-web-guidance', 'playwright-cli', 'find-skills', 'voltagent', 'untangle-codebase'],
+    incluye: ['design-taste-frontend', 'gpt-taste', 'ui-ux-pro-max', 'impeccable', 'scroll-world', 'awesome-design-md', 'skillui', 'emil-design-eng', 'review-animations', 'break-ui', 'web-design-guidelines', 'modern-web-guidance', 'playwright-cli', 'find-skills', 'voltagent', 'untangle-codebase'],
     nota: 'Al reiniciar Claude Code, lanza /impeccable init y a trabajar.',
     prompt: `Hola Claude. Deja este proyecto listo para hacer webs con mis skills. Hazlo todo tú, sin preguntarme salvo donde lo indico o si algo falla.
 
@@ -484,11 +484,6 @@ PASO 1 - Globales (solo las que falten)
   npm install -g @playwright/cli@latest y, desde mi carpeta de usuario, playwright-cli install --skills --global
 - find-skills | https://github.com/vercel-labs/skills
   npx -y skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
-- AI Studio de Scrolltide | https://github.com/scrolltide/ai-studio-skill
-  claude plugin marketplace add scrolltide/ai-studio-skill
-  claude plugin install ai-studio@scrolltide --scope user
-  Webs con un momento de scroll, a partir de builds reales. Para sus capturas, en el proyecto: npm i -D playwright y npx playwright install chromium.
-  Las capas y los fotogramas los genero con Nano Banana 3.0 (dime si tengo GEMINI_API_KEY); no generes nada sin preguntarme.
 
 PASO 2 - De este proyecto
 - Impeccable | https://github.com/pbakaus/impeccable

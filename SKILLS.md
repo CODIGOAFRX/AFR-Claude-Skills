@@ -233,7 +233,7 @@ Necesito [resultado que quiero, ej: automatizar el alta de clientes].
 En la carátula de la landing hay dos packs principales y dos piezas opcionales aparte. Cada botón copia un prompt que se pega en Claude Code, dentro del proyecto:
 
 - **Pack web.** Instala, sin duplicar nada:
-  - **Diseño:** Taste Skill, UI UX Pro Max, Impeccable, scroll-world, AI Studio de Scrolltide (global, con Nano Banana 3.0 para capas y fotogramas), Awesome Design MD o SkillUI (pregunta antes).
+  - **Diseño:** Taste Skill, UI UX Pro Max, Impeccable, scroll-world, Awesome Design MD o SkillUI (pregunta antes).
   - **Movimiento:** `emil-design-eng`, `review-animations` y `break-ui`, de Emil Kowalski (solo esas tres).
   - **Revisión y pruebas:** web-design-guidelines, modern-web-guidance, playwright-cli y find-skills.
   - **Lo demás:** los subagentes frontend de VoltAgent y las skills de Caldo AI.
