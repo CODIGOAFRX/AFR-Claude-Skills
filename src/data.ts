@@ -206,14 +206,6 @@ export const SKILLS: Skill[] = [
     instalar: 'claude plugin marketplace add oso95/scroll-world\nclaude plugin install scroll-world@scroll-world',
     prompt: 'Instala la skill scroll-world (https://github.com/oso95/scroll-world) como plugin de este proyecto:\n"claude plugin marketplace add oso95/scroll-world" y "claude plugin install scroll-world@scroll-world --scope project".\nDespués comprueba si tengo ffmpeg, Python con Pillow y la CLI de Monid o la de Higgsfield, y dime qué me falta antes de generar nada.',
   },
-  {
-    id: 'scrolltide-ai-studio', nombre: 'scrolltide-ai-studio', bloque: 'scroll', autor: 'Scrolltide', repo: 'https://github.com/scrolltide/ai-studio-skill', estrellas: '1,2 k', licencia: 'MIT · builds ©', estado: 'global',
-    hace: 'Arranca la web desde el código entero de una de nueve builds reales de Scrolltide (una película de 481 fotogramas, seis capas que se abren, una ruta que se dibuja sola), la hace tuya con su guía de estilo medida y la revisa con capturas al 0, 25, 50, 75 y 100 % del scroll, en escritorio y en móvil.',
-    cuando: 'Cuando la landing tiene que tener un momento de scroll de verdad. Las capas y los fotogramas los saco con Nano Banana 3.0: le pido la escena en capas sueltas y en dos cortes, horizontal y vertical, y la skill los monta.',
-    ojo: 'Las builds bajan sus vídeos e imágenes de un servidor de Scrolltide y son suyas: valen para tus webs, no para revenderlas como plantillas. Las capturas necesitan Playwright en el proyecto. Te recordará una vez su biblioteca de pago.',
-    instalar: 'claude plugin marketplace add scrolltide/ai-studio-skill\nclaude plugin install ai-studio@scrolltide --scope user',
-    prompt: 'Instala la skill AI Studio de Scrolltide (https://github.com/scrolltide/ai-studio-skill) como plugin global:\n"claude plugin marketplace add scrolltide/ai-studio-skill" y "claude plugin install ai-studio@scrolltide --scope user".\nEn este proyecto añade Playwright para sus capturas: "npm i -D playwright" y "npx playwright install chromium".\nPara capas y fotogramas usaré Nano Banana 3.0: dime si tengo GEMINI_API_KEY y no generes nada sin preguntarme.',
-  },
 
   // ——— Sistema de diseño · UI UX Pro Max
   {
